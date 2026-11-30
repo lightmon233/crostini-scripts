@@ -105,29 +105,6 @@ else
 fi
 
 echo
-echo "=== 7. 配置 nvim 仓库（改为 SSH + 创建分支） ==="
-cd ~/.config/nvim
-
-# 改为 SSH
-git remote set-url origin "git@github.com:${GITHUB_USER}/nvim.git"
-
-# 创建或切换到指定分支
-if git show-ref --verify --quiet "refs/heads/${NVIM_BRANCH}"; then
-    git switch "$NVIM_BRANCH"
-else
-    git switch -c "$NVIM_BRANCH"
-fi
-
-# 推送并设置上游（如果远程还没有这个分支会自动创建）
-if git ls-remote --exit-code --heads origin "$NVIM_BRANCH" &>/dev/null; then
-    echo "远程分支 $NVIM_BRANCH 已存在，执行推送..."
-    git push -u origin "$NVIM_BRANCH"
-else
-    echo "正在创建并推送远程分支 $NVIM_BRANCH ..."
-    git push -u origin "$NVIM_BRANCH"
-fi
-
-echo
 echo "=============================================="
 echo " 安装完成！"
 echo
