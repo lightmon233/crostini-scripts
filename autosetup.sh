@@ -27,7 +27,7 @@ GIT_NAME="${input_name:-$GIT_NAME}"
 read -rp "GitHub 用户名 [$GITHUB_USER]: " input_user
 GITHUB_USER="${input_user:-$GITHUB_USER}"
 
-read -rp "要创建的分支名 [$NVIM_BRANCH]: " input_branch
+read -rp "Neovim 分支名 [$NVIM_BRANCH]: " input_branch
 NVIM_BRANCH="${input_branch:-$NVIM_BRANCH}"
 
 echo
@@ -99,7 +99,7 @@ fi
 
 mkdir -p ~/.config
 if [[ ! -d ~/.config/nvim ]]; then
-    git clone "https://github.com/${GITHUB_USER}/nvim.git" ~/.config/nvim
+    git clone -b ${NVIM_BRANCH} "https://github.com/${GITHUB_USER}/nvim.git" ~/.config/nvim
 else
     echo "~/.config/nvim 已存在，跳过克隆"
 fi
